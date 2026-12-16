@@ -6,7 +6,7 @@
 
   <p>
     <a href="https://github.com/ChengJiaAI/FluxScope/releases"><img src="https://img.shields.io/badge/Release-v2.0.0-2563EB?style=flat-square" alt="Release" /></a>
-    <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-334155?style=flat-square" alt="Windows | macOS" />
+    <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-334155?style=flat-square" alt="Windows | macOS | Linux" />
     <img src="https://img.shields.io/badge/Core-Rust%20%2B%20Tauri%20v2-0EA5E9?style=flat-square" alt="Rust + Tauri v2" />
     <img src="https://img.shields.io/badge/Protocols-VOFA%2B%20JustFloat%20%7C%20FireWater%20%7C%20RawData-10B981?style=flat-square" alt="Protocols" />
     <img src="https://img.shields.io/badge/AI%20Native-16%20MCP%20Tools-8B5CF6?style=flat-square" alt="16 MCP Tools" />
@@ -66,9 +66,11 @@
   > ```bash
   > sudo xattr -rd com.apple.quarantine /Applications/FluxScope.app
   > ```
+- **Linux x64 安装包（`FluxScope_2.0.0_amd64.deb`）**：由 GitHub Actions 官方构建，适用于 Ubuntu 22.04+ / Debian 12+ 等 WebKitGTK 4.1 发行版。
+  > **安装**：`sudo apt install ./FluxScope_2.0.0_amd64.deb`。串口权限：将当前用户加入 `dialout` 组（`sudo usermod -aG dialout $USER`，重新登录生效）。文件对话框依赖 `zenity`（Ubuntu 桌面默认已安装）。
 
 ### 方式二：从源码编译
-环境要求：**Rust (1.78+)** + **Node.js (18+)**（Windows 需装 MSVC Build Tools；macOS 需装 Xcode Command Line Tools）。
+环境要求：**Rust (1.78+)** + **Node.js (18+)**（Windows 需装 MSVC Build Tools；macOS 需装 Xcode Command Line Tools；Linux 需装 Tauri 系统依赖：`libwebkit2gtk-4.1-dev`、`libgtk-3-dev`、`libsoup-3.0-dev`、`libjavascriptcoregtk-4.1-dev`、`librsvg2-dev`、`libayatana-appindicator3-dev`、`libxdo-dev`、`libssl-dev`、`patchelf`、`file`）。
 
 ```bash
 git clone https://github.com/ChengJiaAI/FluxScope.git
@@ -78,7 +80,7 @@ cd FluxScope
 npm install
 npx tauri build
 ```
-（Windows 亦可直接进入 `src-tauri` 执行 `cargo build --release --bin FluxScope` 生成单文件 `target/release/FluxScope.exe`。）
+（Linux 可指定 `npx tauri build --bundles deb` 仅构建 DEB；Windows 亦可直接进入 `src-tauri` 执行 `cargo build --release --bin FluxScope` 生成单文件 `target/release/FluxScope.exe`。）
 
 ---
 
